@@ -48,11 +48,11 @@
     "web-vitals": "^4.2.4"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "node init && next dev",
     "backend": "cd backend && npm run dev",
-    "dev:backend": "cd backend && npm run dev",
-    "build": "next build",
-    "start": "next start",
+    "dev:backend": "node init && cd backend && npm run dev",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "generate:sitemap": "node generate-sitemap.js"
   },
   "eslintConfig": {

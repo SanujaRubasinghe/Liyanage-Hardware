@@ -43,11 +43,11 @@
     "uuid": "^11.1.0"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "node init && next dev",
     "backend": "cd backend && npm run dev",
-    "dev:backend": "cd backend && npm run dev",
-    "build": "next build",
-    "start": "next start",
+    "dev:backend": "node init && cd backend && npm run dev",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "test": "node --test tests/migration-contracts.test.mjs",
     "check": "npm run test && npm run build"
   },

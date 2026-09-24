@@ -14,8 +14,6 @@ dist/
 /out/
 
 # Environment files
-.env
-.env*
 **/.env*
 !.env.example
 
@@ -35,3 +33,4 @@ public/uploads/
 # System files
 .DS_Store
 Thumbs.db
+config.bat

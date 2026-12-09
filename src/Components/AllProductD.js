@@ -55,10 +55,10 @@ const ProductPageN = () => {
   const handleAddToCart = (productName, action) => {
     // Enhanced feedback for different screen sizes
     const isMobile = window.innerWidth <= 480;
-    const message = isMobile 
+    const message = isMobile
       ? `${action === 'buy' ? 'Buying' : 'Added'}: ${productName.substring(0, 30)}...`
       : `${action === 'buy' ? 'Proceeding to buy' : 'Added to cart'}: ${productName}`;
-    
+
     alert(message);
   };
 
@@ -81,7 +81,7 @@ const ProductPageN = () => {
     }
   };
 
-    const handleBuyNow = (product) => {
+  const handleBuyNow = (product) => {
     navigate("/buying", {
       state: {
         product: {
@@ -112,9 +112,9 @@ const ProductPageN = () => {
     <div className={styles.productLayout}>
       <div className={styles.productSidebar}>
         <h2>Building & Construction</h2>
-        <img 
-          src="/images/b_c_image.jpg" 
-          alt="Construction worker with tools and materials" 
+        <img
+          src="/images/b_c_image.jpg"
+          alt="Construction worker with tools and materials"
           loading="lazy"
         />
       </div>
@@ -127,8 +127,8 @@ const ProductPageN = () => {
         )}
         {products.map((product, idx) => (
           <div className={styles.productCard} key={`${product.sku}-${idx}`}>
-            <img 
-          src={imageUrl(product.primary_image)}
+            <img
+              src={imageUrl(product.primary_image)}
               alt={`${product.name} - ${product.unit} package`}
               className={styles.productImage}
               loading="lazy"
@@ -142,15 +142,15 @@ const ProductPageN = () => {
               </p>
               <p className={styles.productUnit}>{product.unit}</p>
               <div className={styles.productActions}>
-                <button 
-                  className={styles.buyToCart} 
+                <button
+                  className={styles.buyToCart}
                   onClick={() => handleBuyNow(product)}
                   aria-label={`Buy ${product.name} now`}
                 >
                   Buy now
                 </button>
-                <button 
-                  className={styles.addToCart1} 
+                <button
+                  className={styles.addToCart1}
                   onClick={() => handleDetails(product.product_id)}
                   aria-label={`View details for ${product.name}`}
                 >

@@ -25,14 +25,7 @@ const AllProductsA = () => {
     fetchProducts()
   }, [])
 
-  const handleAddToCart = () => {
-    alert('Added to cart!');
-  };
-
   const hasMore = visibleCount < products.length;
-  const productsToShow = hasMore
-    ? products.slice(0, visibleCount - 1)
-    : products.slice(0, visibleCount);
 
   const handleSeeMore = () => {
     // Check if on mobile for different navigation behavior
@@ -86,10 +79,10 @@ const AllProductsA = () => {
         )}
         {products.map((product, idx) => (
           <div className={styles.productCard} key={idx}>
-            <img 
+            <img
               src={imageUrl(product.primary_image)}
-              alt={product.name} 
-              className={styles.productImage} 
+              alt={product.name}
+              className={styles.productImage}
               onClick={() => handleDetails(product.product_id)}
             />
             <div className={styles.productDetails}>

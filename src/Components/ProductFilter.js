@@ -12,7 +12,7 @@ const ProductFilter = ({ onFilterChange, initialFilters }) => {
   });
   const [availableBrands, setAvailableBrands] = useState([]);
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
-  const [activeAccordion, setActiveAccordion] = useState(null);
+  const [openSections, setOpenSections] = useState({ price: true, brand: true });
 
   // Debounce the filter updates
   const debouncedFilterUpdate = useMemo(
@@ -30,7 +30,8 @@ const ProductFilter = ({ onFilterChange, initialFilters }) => {
     const fetchBrands = async () => {
       try {
         const response = await API.get('/products/brands');
-        setAvailableBrands(response.data);
+        const list = Array.isArray(response.data) ? response.data : (response.data?.brands || []);
+        setAvailableBrands(list.filter(Boolean));
       } catch (error) {
         console.error('Error fetching brands:', error);
       }
@@ -61,7 +62,7 @@ const ProductFilter = ({ onFilterChange, initialFilters }) => {
   };
 
   const toggleAccordion = (section) => {
-    setActiveAccordion(activeAccordion === section ? null : section);
+    setOpenSections(prev => ({ ...prev, [section]: !prev[section] }));
   };
 
   const priceRanges = [
@@ -74,7 +75,7 @@ const ProductFilter = ({ onFilterChange, initialFilters }) => {
   return (
     <>
       {/* Mobile Filter Toggle Button */}
-      <button 
+      <button
         className="mobile-filter-toggle"
         onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
       >
@@ -83,11 +84,19 @@ const ProductFilter = ({ onFilterChange, initialFilters }) => {
         {isMobileFiltersOpen ? <FiX /> : <FiChevronDown />}
       </button>
 
+      {/* Mobile Backdrop */}
+      {isMobileFiltersOpen && (
+        <div
+          className="mobile-filter-backdrop"
+          onClick={() => setIsMobileFiltersOpen(false)}
+        />
+      )}
+
       {/* Filter Panel */}
       <aside className={`product-filters__panel ${isMobileFiltersOpen ? 'mobile-open' : ''}`}>
         <div className="product-filters__header">
           <h3 className="product-filters__title">Filter Products</h3>
-          <button 
+          <button
             className="product-filters__close-button"
             onClick={() => setIsMobileFiltersOpen(false)}
             aria-label="Close filters"
@@ -98,15 +107,15 @@ const ProductFilter = ({ onFilterChange, initialFilters }) => {
 
         {/* Price Range Filter */}
         <div className="product-filters__group">
-          <button 
+          <button
             className="product-filters__group-header"
             onClick={() => toggleAccordion('price')}
-            aria-expanded={activeAccordion === 'price'}
+            aria-expanded={openSections.price}
           >
             <h4>Price Range</h4>
-            {activeAccordion === 'price' ? <FiChevronUp /> : <FiChevronDown />}
+            {openSections.price ? <FiChevronUp /> : <FiChevronDown />}
           </button>
-          <div className={`product-filters__group-content ${activeAccordion === 'price' ? 'open' : ''}`}>
+          <div className={`product-filters__group-content ${openSections.price ? 'open' : ''}`}>
             {priceRanges.map((range, i) => (
               <label key={i} className="product-filters__option">
                 <input
@@ -122,15 +131,15 @@ const ProductFilter = ({ onFilterChange, initialFilters }) => {
 
         {/* Brand Filter */}
         <div className="product-filters__group">
-          <button 
+          <button
             className="product-filters__group-header"
             onClick={() => toggleAccordion('brand')}
-            aria-expanded={activeAccordion === 'brand'}
+            aria-expanded={openSections.brand}
           >
             <h4>Brand</h4>
-            {activeAccordion === 'brand' ? <FiChevronUp /> : <FiChevronDown />}
+            {openSections.brand ? <FiChevronUp /> : <FiChevronDown />}
           </button>
-          <div className={`product-filters__group-content ${activeAccordion === 'brand' ? 'open' : ''}`}>
+          <div className={`product-filters__group-content ${openSections.brand ? 'open' : ''}`}>
             {availableBrands.map((brand, i) => (
               <label key={i} className="product-filters__option">
                 <input

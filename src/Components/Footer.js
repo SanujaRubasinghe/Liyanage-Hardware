@@ -1,5 +1,6 @@
 // Footer.js
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 const FooterSection = ({ title, children }) => {
@@ -62,18 +63,14 @@ const Footer = () => (
         </ul>
       </FooterSection>
 
-      <FooterSection title="Information">
+      <FooterSection title="Information & Policies">
         <ul>
-          {[
-            "Contact Us",
-            "Delivery",
-            "Returns",
-            "Disclaimer",
-            "Terms & Conditions",
-            "Privacy Policy",
-          ].map(item => (
-            <li key={item}>{item}</li>
-          ))}
+          <li><Link to="/contact-us">Contact Us</Link></li>
+          <li><Link to="/shipping-policy">Shipping Policy</Link></li>
+          <li><Link to="/return-policy">Return Policy</Link></li>
+          <li><Link to="/terms">Terms & Conditions</Link></li>
+          <li><Link to="/disclaimer">Disclaimer</Link></li>
+          <li><Link to="/policy">Privacy Policy</Link></li>
         </ul>
       </FooterSection>
     </div>

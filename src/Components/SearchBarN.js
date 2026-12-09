@@ -5,6 +5,7 @@ import API from "../api";
 import { Link, useNavigate } from "react-router-dom";
 import { checkConsent } from "../services/checkConsent";
 import "./SearchBarN.css";
+import { imageUrl } from "../utils/imageUrl";
 
 export default function Searchbarr() {
   const [query, setQuery] = useState("");
@@ -175,7 +176,7 @@ export default function Searchbarr() {
                         <img
                           src={
                             product.image_url
-                              ? `${process.env.REACT_APP_API_BASE_URL}/${product.image_url}`
+                              ? imageUrl(product.image_url)
                               : "/placeholder.jpg"
                           }
                           alt={product.name}

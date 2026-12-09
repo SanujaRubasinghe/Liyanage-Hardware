@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import './ShoppingCart.css';
+import { imageUrl } from '../utils/imageUrl';
 
 const ShoppingCart = () => {
   const { cartItems, updateQuantity, removeItem } = useCart();
@@ -56,7 +57,7 @@ const ShoppingCart = () => {
                 {cartItems.map(item => (
                   <div className={`cart-item ${item.only_colombo ? 'colombo-only-highlight' : ''}`} key={item.product_id}>
                     <img 
-                      src={`${process.env.REACT_APP_API_BASE_URL}/${item.images[0]}`} 
+                      src={imageUrl(item.images[0])}
                       alt={item.name} 
                       loading="lazy"
                     />

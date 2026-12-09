@@ -92,10 +92,16 @@
 }
 
 /* 480px: Mobile phones */
-@media (max-width: 480px) {
+@media (max-width: 520px) {
+  .productCard {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
   .productImage {
-    width: 100px;
-    margin-right: 15px;
+    width: 140px;
+    margin: 0 0 12px 0;
   }
 
   .productTitle {
@@ -108,7 +114,7 @@
 
   .productActions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .buyToCart,

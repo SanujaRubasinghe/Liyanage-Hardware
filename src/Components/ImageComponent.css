@@ -1,14 +1,38 @@
-.image-container {
-  width: 100%; /* Container takes full width */
-  display: flex;
-  justify-content: center; /* Center the image horizontally */
-  align-items: center; /* Center the image vertically */
-  overflow: hidden; /* Ensure the image doesn't overflow the container */
+.delivery-banner {
+  width: 100%;
 }
 
-.image-container img {
-  width: 100%; /* Stretch the image to fill the container's width */
-  height: 200px; /* Set a fixed height for the image (adjust as needed) */
-  object-fit: fit
-  ; /* Cover the area, cropping if necessary */
+.delivery-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.delivery-banner-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .delivery-banner img {
+    display: none;
+  }
+
+  .delivery-banner-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.25rem 1rem;
+    background: #c00;
+    color: #fff;
+    text-align: center;
+  }
+
+  .delivery-banner-mobile strong {
+    font-size: clamp(1.2rem, 5vw, 1.7rem);
+  }
+
+  .delivery-banner-mobile span {
+    font-size: 0.85rem;
+  }
 }

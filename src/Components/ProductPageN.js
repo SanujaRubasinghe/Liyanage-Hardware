@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import API from '../api';
-import './ProductPageN.css';
+import styles from './ProductPageN.module.css';
 import ProductCard from './ProductCard';
-import SearchBarN from "./SearchBarN";
 import { useNavigate, useLocation } from 'react-router-dom';
 import LoadingPage from './LoadingPage';
 import ProductFilter from './ProductFilter';
@@ -35,8 +34,9 @@ const ProductPageN = () => {
         } else {
           response = await API.get(`/products?categoryId=${state.cat_id}`);
         }
-        setAllProducts(response.data);
-        setFilteredProducts(response.data);
+        const list = Array.isArray(response.data) ? response.data : (response.data?.products || []);
+        setAllProducts(list);
+        setFilteredProducts(list);
         setLoading(false);
       } catch (error) {
         setLoading(false);
@@ -49,7 +49,7 @@ const ProductPageN = () => {
   useEffect(() => {
     const applyFilters = () => {
       let result = [...allProducts];
-      
+
       // Apply price filters
       if (filters.priceRange.length > 0) {
         result = result.filter(product => {
@@ -59,14 +59,14 @@ const ProductPageN = () => {
           });
         });
       }
-      
+
       // Apply brand filters
       if (filters.brands.length > 0) {
-        result = result.filter(product => 
+        result = result.filter(product =>
           filters.brands.includes(product.brand)
         );
       }
-      
+
       setFilteredProducts(result);
       setCurrentPage(1); // Reset to first page when filters change
     };
@@ -86,61 +86,60 @@ const ProductPageN = () => {
 
   return (
     <>
-    <Helmet>
-      <title>Our Products | New Liyanage Hardware</title>
-      <meta name="description" content="Browse our wide range of hardware products and tools available at New Liyanage Hardware." />
-      <link rel="canonical" href="https://newliyanagehardware.lk/products" />
-      <meta property="og:title" content="Products" />
-      <meta property="og:description" content="Find tools, building materials, and accessories." />
-      <meta property="og:url" content="https://newliyanagehardware.lk/products" />
-    </Helmet>
-    <SearchBarN />
-    <div className="page-container">
-      <ProductFilter
-        onFilterChange={setFilters}
-        initialFilters={filters}
-      />
-      
-      <main className={styles.productList}>
-        <div className={styles.banner}>
-          <img src="/images/category/bathware/161.jpg" alt="Promo Banner" />
-        </div>
+      <Helmet>
+        <title>Our Products | New Liyanage Hardware</title>
+        <meta name="description" content="Browse our wide range of hardware products and tools available at New Liyanage Hardware." />
+        <link rel="canonical" href="https://newliyanagehardware.lk/products" />
+        <meta property="og:title" content="Products" />
+        <meta property="og:description" content="Find tools, building materials, and accessories." />
+        <meta property="og:url" content="https://newliyanagehardware.lk/products" />
+      </Helmet>
+      <div className={styles.pageContainer}>
+        <ProductFilter
+          onFilterChange={setFilters}
+          initialFilters={filters}
+        />
 
-        {filteredProducts.length === 0 && !loading && (
-          <div className="no-products-message">
-            <h3>No products match your filters</h3>
-            <p>Try adjusting your filter criteria.</p>
-          </div>
-        )}
-        
-        {filteredProducts.length > 0 && (
-          <>
-            <h1>{state ? `Category: ${state.name}` : 'All Products'}</h1>
-            
-            <div className="products">
-              {currentProducts.map((product, index) => (
-                <ProductCard
-                  key={index}
-                  product={product}
-                />
-              ))}
+          <main className={styles.productList}>
+            <div className={styles.banner}>
+              <img src="/images/category/bathware/161.jpg" alt="Promo Banner" />
             </div>
 
-            <div className="pagination">
-              {Array.from({ length: totalPages }, (_, index) => (
-                <button
-                  key={index}
-                  className={`page-btn ${currentPage === index + 1 ? 'active' : ''}`}
-                  onClick={() => setCurrentPage(index + 1)}
-                >
-                  {index + 1}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </main>
-    </div>
+            {filteredProducts.length === 0 && !loading && (
+              <div className={styles.noProductsMessage}>
+                <h3>No products match your filters</h3>
+                <p>Try adjusting your filter criteria.</p>
+              </div>
+            )}
+
+            {filteredProducts.length > 0 && (
+              <>
+                <h1>{state ? `Category: ${state.name}` : 'All Products'}</h1>
+
+                <div className={styles.products}>
+                  {currentProducts.map((product, index) => (
+                    <ProductCard
+                      key={index}
+                      product={product}
+                    />
+                  ))}
+                </div>
+
+                <div className={styles.pagination}>
+                  {Array.from({ length: totalPages }, (_, index) => (
+                    <button
+                      key={index}
+                      className={`${styles.pageBtn} ${currentPage === index + 1 ? styles.active : ''}`}
+                      onClick={() => setCurrentPage(index + 1)}
+                    >
+                      {index + 1}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </main>
+      </div>
     </>
   );
 };

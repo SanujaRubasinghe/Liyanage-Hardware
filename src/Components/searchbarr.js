@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { debounce } from "lodash";
 import API from "../api";
 import "./SearchBarN.css";
+import { imageUrl } from "../utils/imageUrl";
 
 export default function Searchbarr() {
   const [query, setQuery] = useState("");
@@ -51,7 +52,7 @@ export default function Searchbarr() {
           <ul className="results-list">
             {results.map(p => (
               <li key={p.product_id} className="result-item">
-                <img src={`${process.env.REACT_APP_API_BASE_URL}/${p.image_url}`} alt={p.name} className="result-img" />
+                <img src={imageUrl(p.image_url)} alt={p.name} className="result-img" />
                 <div className="result-info">
                   <h4 className="result-name">{p.name}</h4>
                   <span className="result-type">{p.brand}</span>

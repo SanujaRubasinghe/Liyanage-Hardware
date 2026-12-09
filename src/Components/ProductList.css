@@ -54,4 +54,27 @@
   .red-text {
     color: #cc0000;
   }
+
+@media (max-width: 992px) {
+  .Pcontainer {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    padding: 14px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .Pcontainer {
+    padding: 10px;
+    gap: 14px;
+    font-size: 1.05rem;
+  }
+
+  .Pproduct-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 14px;
+  }
+}
   

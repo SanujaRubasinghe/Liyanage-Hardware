@@ -28,4 +28,30 @@
     height: 60px;
     background-color: white;
   }
+
+  @media (max-width: 700px) {
+    .feature-container {
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    .feature {
+      width: 100%;
+      padding: 0.75rem;
+    }
+
+    .feature h3 {
+      font-size: 0.95rem;
+    }
+
+    .feature p {
+      font-size: 0.85rem;
+      margin-bottom: 0;
+    }
+
+    .divider {
+      width: min(100%, 18rem);
+      height: 1px;
+    }
+  }
   

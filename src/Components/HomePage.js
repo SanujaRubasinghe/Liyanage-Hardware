@@ -1,10 +1,7 @@
 import { useState, useEffect } from "react";
 
 import Header from "./Header";
-import SearchBarN from "./SearchBarN";
-import AnnouncementBar from "./AnnouncementBar";
 import BannerSlider from "./BannerSlider";
-import ImageDeliver from "./ImageDeliver"
 import Home from "./Home";
 import NewArrivals from "./NewArrivals"
 import AllProductD from "./AllProductD"
@@ -12,7 +9,6 @@ import AllProductsA from "./AllProductsA";
 import BrandContainer from "./BrandContainer";
 import ConstructionSupplies from "./ConstructionSupplies";
 import FeatureSection from "./FeatureSection";
-import PromoCards from './PromoCards';
 import Footer from "./Footer";
 import LoadingScreen from "./LoadingPage";
 
@@ -55,15 +51,9 @@ const HomePage = () => {
       </Helmet>
 
       <Header />
-      <SearchBarN />
-      <AnnouncementBar />
       <BannerSlider
         onLoad={() => setIsLoaded(true)}
       />
-      <div style={{marginBottom: '40px'}}>
-        <ImageDeliver />
-      </div>
-      <PromoCards />
       <Home />
       <NewArrivals />
       <AllProductD />

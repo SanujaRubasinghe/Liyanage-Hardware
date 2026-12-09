@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './AllProductD.module.css';
 import API from '../api';
+import { imageUrl } from '../utils/imageUrl';
 
 
 const ProductPageN = () => {
@@ -15,7 +16,8 @@ const ProductPageN = () => {
       let response;
       try {
         response = await API.get(`/products?categoryId=41`);
-        setProducts(response.data);
+        const list = Array.isArray(response.data) ? response.data : (response.data?.products || []);
+        setProducts(list);
       } catch (error) {
         console.log(error)
       }
@@ -118,10 +120,15 @@ const ProductPageN = () => {
       </div>
 
       <div className={styles.products}>
+        {products.length === 0 && (
+          <div className={styles.emptyProducts}>
+            No products available in this category yet.
+          </div>
+        )}
         {products.map((product, idx) => (
           <div className={styles.productCard} key={`${product.sku}-${idx}`}>
             <img 
-              src={`${process.env.REACT_APP_API_BASE_URL}/${product.primary_image}`} 
+          src={imageUrl(product.primary_image)}
               alt={`${product.name} - ${product.unit} package`}
               className={styles.productImage}
               loading="lazy"

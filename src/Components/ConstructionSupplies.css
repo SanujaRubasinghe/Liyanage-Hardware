@@ -1,5 +1,6 @@
 .construction-supplies {
   display: flex;
+  width: calc(100% - 2rem);
   max-width: 1400px;
   margin-top: 10px;
   margin: auto;
@@ -84,5 +85,9 @@
 
   .content-container {
     padding: 20px;
+  }
+
+  .construction-supplies-header h2 {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
   }
 }

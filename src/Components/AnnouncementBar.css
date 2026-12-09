@@ -180,3 +180,18 @@
     right: 5.5rem;
   }
 }
+
+@media (max-width: 480px) {
+  .announcement-text {
+    font-size: 0.75rem;
+    padding: 0.25rem 2.5rem;
+  }
+
+  .announcement-dots {
+    display: none;
+  }
+
+  .announcement-nav-next {
+    right: 0.5rem;
+  }
+}

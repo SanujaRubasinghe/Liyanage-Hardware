@@ -419,26 +419,26 @@
 
 /* Responsive Styles */
 /* Touch-friendly sizing */
-@media (max-width: 480px) {
+@media (max-width: 767px) {
   .nlh-mobile-thumbnail {
     flex: 0 0 70px;
     height: 70px;
   }
 
-    .nlh-product-container {
+  .nlh-product-container {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
   }
-  
+
   .nlh-product-details {
     order: 2;
   }
-  
+
   .nlh-mobile-reviews-section {
     order: 3;
   }
-  
+
   /* Hide desktop tabs on mobile */
   .nlh-product-tabs,
   .nlh-tab-content {

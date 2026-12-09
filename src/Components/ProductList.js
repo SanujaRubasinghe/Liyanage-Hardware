@@ -26,8 +26,8 @@ const ProductList = () => {
 
       try {
         const {data} = await API.get("/products/", {signal: controller.signal})
-        productCache = data
-        setProducts(data) 
+        productCache = data.products
+        setProducts(data.products)
       } catch (error) {
         if (error.name !== 'CanceledError') {
           console.error("Error fetching products: ", error)

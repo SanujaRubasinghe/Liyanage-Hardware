@@ -52,4 +52,16 @@
   .shop-btn:hover {
     background-color: #b71c1c;
   }
+
+@media (max-width: 768px) {
+  .category-container {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .category-card {
+    height: 200px;
+  }
+}
   

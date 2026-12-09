@@ -1,6 +1,7 @@
 // SubcategoryCard.js
 import React from "react";
 import { useCategoryViewTracker } from "../hooks/useCategoryViewTracker";
+import { imageUrl } from "../utils/imageUrl";
 
 const SubcategoryCard = ({ subcategory, onClick }) => {
   const viewRef = useCategoryViewTracker(subcategory.category_id);
@@ -12,7 +13,7 @@ const SubcategoryCard = ({ subcategory, onClick }) => {
       onClick={onClick}
     >
       <img
-        src={`${process.env.REACT_APP_API_BASE_URL}${subcategory.thumbnail}`}
+        src={imageUrl(subcategory.thumbnail)}
         alt={subcategory.name}
         className="subcategory-image"
       />

@@ -2,6 +2,7 @@
 import React from 'react';
 import { useCategoryViewTracker } from '../hooks/useCategoryViewTracker';
 import styles from './MainCategories.module.css';
+import { imageUrl } from '../utils/imageUrl';
 
 const CategoryCard = ({ cat, onClick }) => {
   const viewRef = useCategoryViewTracker(cat.category_id);
@@ -13,7 +14,7 @@ const CategoryCard = ({ cat, onClick }) => {
       onClick={onClick}
     >
       <img
-        src={`${process.env.REACT_APP_API_BASE_URL}${cat.thumbnail}`}
+        src={imageUrl(cat.thumbnail)}
         alt={cat.name}
         className={styles.miniCategoryImage}
       />

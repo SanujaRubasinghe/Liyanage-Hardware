@@ -69,3 +69,21 @@
 .item-10 {
     animation-delay: calc(30s / var(--num-logo) * (var(--num-logo) - 10) * -1);
 }
+
+@media (max-width: 768px) {
+    .brand-container {
+        height: 80px;
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .item,
+    .item img {
+        width: 200px;
+        height: 80px;
+    }
+
+    .item {
+        left: calc(200px * var(--num-logo));
+    }
+}

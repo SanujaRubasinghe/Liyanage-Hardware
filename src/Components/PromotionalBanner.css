@@ -3,8 +3,9 @@
   overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   transition: box-shadow 0.3s ease;
-  width: 350px;
-  margin: auto 0;
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
 }
 
 .banner-card:hover {
@@ -40,17 +41,20 @@
 }
 
 .skeleton-loader {
-  background-color: #f3f4f6; 
-  border-radius: 0.5rem;     
-  height: 10rem;             
-  width: 100%;              
+  background-color: #f3f4f6;
+  border-radius: 0.5rem;
+  height: 10rem;
+  width: 100%;
   animation: pulse 1.5s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.4;
   }

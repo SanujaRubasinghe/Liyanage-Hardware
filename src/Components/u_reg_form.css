@@ -8,8 +8,7 @@
   align-items: center;
   justify-content: flex-start; /* Optional: puts content at top with space */
   min-height: 100vh; /* Allows content to grow if needed */
-  padding-top: 60px; /* Space at top */
-  padding-bottom: 60px; /* Space at bottom */
+  padding: 60px 16px;
   overflow: hidden;
   font-family: Arial, sans-serif;
 }
@@ -81,7 +80,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 50rem;                 /* ← Even wider form container */
+  width: min(100%, 50rem);
   background-color: rgba(255, 255, 255, 0.9);
   padding: 2rem;
   border-radius: 8px;
@@ -126,7 +125,7 @@
 .ureg-input {
   margin: 0.1rem 0 0.5rem 0;
   padding: 0.75rem;
-  width: 45rem;                 /* ← Made wider to match form */
+  width: 100%;
   border: 1px solid #d32f2f;
   border-radius: 4px;
   font-size: 1rem;
@@ -136,7 +135,7 @@
 .ureg-textarea {
   margin: 0.1rem 0 0.5rem 0;
   padding: 0.75rem;
-  width: 45rem;                 /* ← Made same width as inputs */
+  width: 100%;
   border: 1px solid #d32f2f;
   border-radius: 4px;
   font-size: 1rem;
@@ -160,4 +159,29 @@
 
 .ureg-button:hover {
   background-color: #b71c1c;
+}
+
+@media (max-width: 600px) {
+  .ureg-container {
+    padding: 32px 12px;
+  }
+
+  .ureg-logo-circle {
+    width: 140px;
+    height: 140px;
+  }
+
+  .ureg-logo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .ureg-form {
+    padding: 1.25rem;
+  }
+
+  .ureg-form-title {
+    font-size: 1.4rem;
+    margin-bottom: 1.75rem;
+  }
 }

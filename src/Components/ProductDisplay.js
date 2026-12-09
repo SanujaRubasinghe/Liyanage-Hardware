@@ -6,12 +6,13 @@ import "./ProductDisplay.css";
 import NewArrivals from "./NewArrivals";
 import FeatureSection from "./FeatureSection";
 import Footer from "./Footer";
-import SearchBarN from "./SearchBarN";
+
 import LoadingPage from "./LoadingPage";
 import { toast } from "react-toastify";
 import { checkConsent } from "../services/checkConsent";
 import { Helmet } from "react-helmet";
 import StarRating from "./StarRating";
+import { imageUrl } from "../utils/imageUrl";
 
 const ProductDisplay = () => {
   const navigate = useNavigate();
@@ -160,14 +161,14 @@ const ProductDisplay = () => {
         <meta name="description" content={product.description.substring(0, 160)} />
         <link rel="canonical" href={`https://newliyanagehardware.lk/products/${id}`} />
       </Helmet>
-      <SearchBarN />
+
       <div className="nlh-product-container">
         {/* Mobile Gallery View */}
         {isMobileGallery ? (
           <div className="nlh-mobile-gallery-container">
             <div className="nlh-main-image-container">
               <img 
-                src={`${process.env.REACT_APP_API_BASE_URL}/${selectedImage}`} 
+                src={imageUrl(selectedImage)}
                 alt={product.name} 
                 className="nlh-main-image" 
                 loading="lazy"
@@ -181,7 +182,7 @@ const ProductDisplay = () => {
                   onClick={() => setSelectedImage(image)}
                 >
                   <img
-                    src={`${process.env.REACT_APP_API_BASE_URL}/${image}`}
+                    src={imageUrl(image)}
                     alt={`${product.name} thumbnail ${index + 1}`}
                     loading="lazy"
                   />
@@ -195,7 +196,7 @@ const ProductDisplay = () => {
               {product.images.map((image, index) => (
                 <img
                   key={index}
-                  src={`${process.env.REACT_APP_API_BASE_URL}/${image}`}
+                  src={imageUrl(image)}
                   alt={`${product.name} - ${index + 1}`}
                   className={`nlh-gallery-thumbnail ${selectedImage === image ? 'active' : ''}`}
                   onClick={() => setSelectedImage(image)}
@@ -205,7 +206,7 @@ const ProductDisplay = () => {
             </div>
             <div className="nlh-main-image-container">
               <img 
-                src={`${process.env.REACT_APP_API_BASE_URL}/${selectedImage}`} 
+                src={imageUrl(selectedImage)}
                 alt={product.name} 
                 className="nlh-main-image" 
                 loading="lazy"

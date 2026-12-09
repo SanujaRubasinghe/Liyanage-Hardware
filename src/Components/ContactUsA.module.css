@@ -1,244 +1,347 @@
-/* src/components/ContactUs.module.css */
-
-/* Root & Reset */
+/* Modern Responsive Contact Us Page */
 .contactPage {
-  background: #fff;
-  color: #333;
+  background: #f8fafc;
+  color: #1e293b;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
-  position: relative;
-  padding-bottom: 80px;
+  padding-bottom: 64px;
   min-height: 100vh;
 }
 
-/* Page Title */
-.pageTitle {
+/* Hero Banner */
+.heroSection {
+  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 55%, #fff7ed 100%);
+  border-bottom: 1px solid #f1f5f9;
+  padding: clamp(2.25rem, 5vw, 4rem) 1.25rem;
   text-align: center;
-  font-size: 2.5rem;
-  margin: 2rem 0;
-  color: #b71c1c;
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 1px;
 }
 
-/* Container */
+.heroInner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.heroBadge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #CC0100;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.pageTitle {
+  margin: 0 0 0.75rem 0;
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.heroSubtitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: #475569;
+}
+
+/* Main Container */
 .contactContainer {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 2.25rem 1.25rem 0;
 }
 
 /* Info Cards Grid */
 .contactInfo {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  align-items: stretch; /* Makes all cards the same height */
-  justify-items: center;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
 }
 
-/* Individual Info Card */
 .infoCard {
-  background: #f8f9fa;
-  padding: 2rem;
-  border-radius: 12px;
-  text-align: center;
-  transition: all 0.3s ease;
-  border: 1px solid #e9ecef;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  width: 100%;
-  max-width: 350px;
-  min-height: 280px; /* Fixed minimum height for uniformity */
+  background: #ffffff;
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  position: relative;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .infoCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(183, 28, 28, 0.15);
-  border-color: #b71c1c;
+  box-shadow: 0 12px 28px rgba(204, 1, 0, 0.1);
+  border-color: #CC0100;
 }
 
-/* Icon Styling */
+.iconWrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #fff1f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.infoCard:hover .iconWrap {
+  background: #CC0100;
+  transform: scale(1.06);
+}
+
 .infoIcon {
-  font-size: 2.5rem;
-  color: #b71c1c;
-  margin-bottom: 1rem;
-  transition: transform 0.3s ease;
+  font-size: 1.4rem;
+  color: #CC0100;
+  transition: color 0.25s ease;
 }
 
 .infoCard:hover .infoIcon {
-  transform: scale(1.1);
+  color: #ffffff;
 }
 
-/* Card Title */
 .cardTitle {
-  margin-bottom: 1rem;
-  color: #b71c1c;
-  font-size: 1.3rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  margin: 0 0 0.6rem 0;
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
-/* Card Text */
 .cardText {
-  color: #555;
+  margin: 0 0 1rem 0;
+  color: #475569;
   font-size: 0.95rem;
-  line-height: 1.7;
-
-  text-justify: inter-word;
-  margin: 0;
-  flex-grow: 1;
-  hyphens: auto;
-  word-wrap: break-word;
-  align-items: center;
 }
 
-/* Map Section */
-.mapSection {
-  margin-top: 4rem;
-  text-align: center;
-  padding: 0 1rem;
+.cardLink {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #CC0100;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+}
+
+.phoneList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.phoneLink {
+  color: #CC0100;
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: none;
+}
+
+.phoneLink:hover {
+  text-decoration: underline;
+}
+
+.phoneSep {
+  color: #94a3b8;
+}
+
+.hoursText {
+  margin: auto 0 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+/* Split Map + Store Details Card */
+.mapCard {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.mapDetails {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sectionEyebrow {
+  color: #CC0100;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.mapHeading {
+  margin: 0 0 0.75rem 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.mapCopy {
+  margin: 0 0 1.4rem 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.detailList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.6rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.detailList li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #334155;
+  font-size: 0.94rem;
+}
+
+.detailList svg {
+  color: #CC0100;
+  flex-shrink: 0;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primaryBtn {
+  background: #CC0100;
+  color: #ffffff;
+}
+
+.primaryBtn:hover {
+  background: #a80100;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(204, 1, 0, 0.25);
+}
+
+.secondaryBtn {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.secondaryBtn:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+}
+
+.mapFrameWrap {
+  min-height: 380px;
+  height: 100%;
 }
 
 .mapIframe {
   width: 100%;
-  max-width: 900px;
-  height: 450px;
+  height: 100%;
+  min-height: 380px;
   border: 0;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease;
+  display: block;
 }
 
-.mapIframe:hover {
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
-}
-
-/* Responsive Design */
-
-/* Large Tablets and Small Desktops */
-@media (max-width: 1024px) {
+/* Tablet */
+@media (max-width: 960px) {
   .contactInfo {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
-  .infoCard {
-    min-height: 300px;
+
+  .infoCard:last-child {
+    grid-column: 1 / -1;
   }
-  
-  .pageTitle {
-    font-size: 2.2rem;
+
+  .mapCard {
+    grid-template-columns: 1fr;
+  }
+
+  .mapFrameWrap,
+  .mapIframe {
+    min-height: 320px;
   }
 }
 
-/* Tablets */
-@media (max-width: 768px) {
+/* Mobile */
+@media (max-width: 640px) {
+  .contactPage {
+    padding-bottom: 48px;
+  }
+
+  .contactContainer {
+    padding: 1.5rem 1rem 0;
+  }
+
   .contactInfo {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
   }
-  
-  .infoCard {
-    min-height: 250px;
-    padding: 1.5rem;
-    max-width: 100%;
-  }
-  
-  .pageTitle {
-    font-size: 2rem;
-    margin: 1.5rem 0;
-  }
-  
-  .mapIframe {
-    height: 350px;
-  }
-  
-  .cardTitle {
-    font-size: 1.2rem;
-  }
-  
-  .cardText {
-    font-size: 0.9rem;
-  }
-}
 
-/* Mobile Phones */
-@media (max-width: 480px) {
-  .contactPage {
-    padding-bottom: 60px;
+  .infoCard:last-child {
+    grid-column: auto;
   }
-  
-  .contactContainer {
-    padding: 0 0.75rem;
-  }
-  
-  .infoCard {
-    padding: 1.25rem;
-    min-height: 220px;
-    border-radius: 8px;
-  }
-  
-  .infoIcon {
-    font-size: 2rem;
-    margin-bottom: 0.75rem;
-  }
-  
-  .cardTitle {
-    font-size: 1.1rem;
-    margin-bottom: 0.75rem;
-  }
-  
-  .cardText {
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-  
-  .pageTitle {
-    font-size: 1.75rem;
-    margin: 1rem 0;
-  }
-  
-  .mapSection {
-    margin-top: 3rem;
-  }
-  
-  .mapIframe {
-    height: 280px;
-    border-radius: 8px;
-  }
-}
 
-/* Extra Small Devices */
-@media (max-width: 320px) {
   .infoCard {
-    padding: 1rem;
-    min-height: 200px;
+    padding: 1.5rem 1.25rem;
   }
-  
-  .infoIcon {
-    font-size: 1.75rem;
+
+  .ctaRow {
+    flex-direction: column;
   }
-  
-  .cardTitle {
-    font-size: 1rem;
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
   }
-  
-  .cardText {
-    font-size: 0.8rem;
-  }
-  
-  .pageTitle {
-    font-size: 1.5rem;
-  }
-  
+
+  .mapFrameWrap,
   .mapIframe {
-    height: 250px;
+    min-height: 270px;
   }
 }

@@ -7,6 +7,7 @@ import { useCategoryViewTracker } from "../hooks/useCategoryViewTracker";
 import { trackClick } from "../services/categoryAnalytics";
 import ProductCard from './ProductCard';
 import { Helmet } from "react-helmet";
+import { imageUrl } from "../utils/imageUrl";
 
 // Create a separate card component to use the hook properly
 const MiniCategoryCard = ({ miniCategory, onClick }) => {
@@ -19,7 +20,7 @@ const MiniCategoryCard = ({ miniCategory, onClick }) => {
       onClick={onClick}
     >
       <img
-        src={`${process.env.REACT_APP_API_BASE_URL}${miniCategory.thumbnail}`}
+        src={imageUrl(miniCategory.thumbnail)}
         alt={miniCategory.name}
         className="miniCategory-image"
       />
@@ -57,7 +58,7 @@ const MiniCategory = () => {
     const fetchSecondaryProducts = async () => {
       try {
         const response = await API.get(`/products?categoryId=${secondary_cat_id}`)
-        setProducts(response.data)
+        setProducts(response.data.products)
         console.log(response.data)
       } catch (err) {
         toast.error('Failed to fetch products');

@@ -3,7 +3,7 @@ import { toast } from 'react-toastify';
 import API from '../api';
 import styles from './ProductPageN.module.css';
 import ProductCard from './ProductCard';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import LoadingPage from './LoadingPage';
 import ProductFilter from './ProductFilter';
 
@@ -12,7 +12,6 @@ import { Helmet } from 'react-helmet';
 const itemsPerPage = 12;
 
 const ProductPageN = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const state = location.state;
 
@@ -100,45 +99,45 @@ const ProductPageN = () => {
           initialFilters={filters}
         />
 
-          <main className={styles.productList}>
-            <div className={styles.banner}>
-              <img src="/images/category/bathware/161.jpg" alt="Promo Banner" />
+        <main className={styles.productList}>
+          <div className={styles.banner}>
+            <img src="/images/category/bathware/161.jpg" alt="Promo Banner" />
+          </div>
+
+          {filteredProducts.length === 0 && !loading && (
+            <div className={styles.noProductsMessage}>
+              <h3>No products match your filters</h3>
+              <p>Try adjusting your filter criteria.</p>
             </div>
+          )}
 
-            {filteredProducts.length === 0 && !loading && (
-              <div className={styles.noProductsMessage}>
-                <h3>No products match your filters</h3>
-                <p>Try adjusting your filter criteria.</p>
+          {filteredProducts.length > 0 && (
+            <>
+              <h1>{state ? `Category: ${state.name}` : 'All Products'}</h1>
+
+              <div className={styles.products}>
+                {currentProducts.map((product, index) => (
+                  <ProductCard
+                    key={index}
+                    product={product}
+                  />
+                ))}
               </div>
-            )}
 
-            {filteredProducts.length > 0 && (
-              <>
-                <h1>{state ? `Category: ${state.name}` : 'All Products'}</h1>
-
-                <div className={styles.products}>
-                  {currentProducts.map((product, index) => (
-                    <ProductCard
-                      key={index}
-                      product={product}
-                    />
-                  ))}
-                </div>
-
-                <div className={styles.pagination}>
-                  {Array.from({ length: totalPages }, (_, index) => (
-                    <button
-                      key={index}
-                      className={`${styles.pageBtn} ${currentPage === index + 1 ? styles.active : ''}`}
-                      onClick={() => setCurrentPage(index + 1)}
-                    >
-                      {index + 1}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-          </main>
+              <div className={styles.pagination}>
+                {Array.from({ length: totalPages }, (_, index) => (
+                  <button
+                    key={index}
+                    className={`${styles.pageBtn} ${currentPage === index + 1 ? styles.active : ''}`}
+                    onClick={() => setCurrentPage(index + 1)}
+                  >
+                    {index + 1}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </main>
       </div>
     </>
   );

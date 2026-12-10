@@ -16,7 +16,7 @@ const expandCategoryIds = (selectedIds, categories) => {
   let added = true;
   while (added) {
     added = false;
-    categories.forEach((cat) => {
+    for (const cat of categories) {
       if (
         cat.parent_category_id &&
         expanded.has(Number(cat.parent_category_id)) &&
@@ -25,7 +25,7 @@ const expandCategoryIds = (selectedIds, categories) => {
         expanded.add(Number(cat.category_id));
         added = true;
       }
-    });
+    }
   }
   return expanded;
 };

@@ -258,15 +258,6 @@ function Navbar() {
               Contact
             </Link>
           </li>
-          <li>
-            <Link
-              to="/feedback"
-              onClick={closeMobileMenu}
-              className={location.pathname === "/feedback" ? "active" : ""}
-            >
-              Feedback
-            </Link>
-          </li>
 
           {user ? (
             <li>

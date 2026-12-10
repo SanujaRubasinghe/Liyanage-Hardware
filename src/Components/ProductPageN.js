@@ -1,77 +1,143 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { toast } from 'react-toastify';
 import API from '../api';
 import styles from './ProductPageN.module.css';
 import ProductCard from './ProductCard';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import LoadingPage from './LoadingPage';
 import ProductFilter from './ProductFilter';
-
 import { Helmet } from 'react-helmet';
 
 const itemsPerPage = 12;
 
+// Collects selected category IDs plus all of their descendant subcategory IDs
+const expandCategoryIds = (selectedIds, categories) => {
+  const expanded = new Set(selectedIds.map(Number));
+  let added = true;
+  while (added) {
+    added = false;
+    categories.forEach((cat) => {
+      if (
+        cat.parent_category_id &&
+        expanded.has(Number(cat.parent_category_id)) &&
+        !expanded.has(Number(cat.category_id))
+      ) {
+        expanded.add(Number(cat.category_id));
+        added = true;
+      }
+    });
+  }
+  return expanded;
+};
+
 const ProductPageN = () => {
   const location = useLocation();
+  const { catid } = useParams();
   const state = location.state;
 
   const [currentPage, setCurrentPage] = useState(1);
   const [allProducts, setAllProducts] = useState([]);
+  const [allCategories, setAllCategories] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({
+    categories: state?.cat_id ? [Number(state.cat_id)] : [],
     priceRange: [],
     brands: []
   });
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      let response;
+    let cancelled = false;
+    const fetchInitialData = async () => {
       try {
-        if (!state) {
-          response = await API.get('/products');
+        setLoading(true);
+        const [productsRes, categoriesRes] = await Promise.all([
+          API.get('/products'),
+          API.get('/categories').catch(() => API.get('/categories/primary'))
+        ]);
+
+        if (cancelled) return;
+
+        const productList = Array.isArray(productsRes.data)
+          ? productsRes.data
+          : (productsRes.data?.products || []);
+        const categoryList = Array.isArray(categoriesRes.data)
+          ? categoriesRes.data
+          : (categoriesRes.data?.categories || []);
+
+        setAllProducts(productList);
+        setAllCategories(categoryList);
+
+        // Pre-select category if navigated via /category/:catid/products or location.state
+        if (state?.cat_id) {
+          setFilters((prev) => ({ ...prev, categories: [Number(state.cat_id)] }));
+        } else if (catid) {
+          const matched = categoryList.find(
+            (c) => String(c.slug) === String(catid) || String(c.category_id) === String(catid)
+          );
+          if (matched) {
+            setFilters((prev) => ({ ...prev, categories: [Number(matched.category_id)] }));
+          }
         } else {
-          response = await API.get(`/products?categoryId=${state.cat_id}`);
+          setFilters((prev) => ({ ...prev, categories: [] }));
         }
-        const list = Array.isArray(response.data) ? response.data : (response.data?.products || []);
-        setAllProducts(list);
-        setFilteredProducts(list);
+
         setLoading(false);
       } catch (error) {
-        setLoading(false);
-        toast.error('Error Loading Products');
+        if (!cancelled) {
+          setLoading(false);
+          toast.error('Error Loading Products');
+        }
       }
     };
-    fetchProducts();
-  }, [state]);
+    fetchInitialData();
+    return () => {
+      cancelled = true;
+    };
+  }, [state?.cat_id, catid]);
 
   useEffect(() => {
-    const applyFilters = () => {
-      let result = [...allProducts];
+    let result = [...allProducts];
 
-      // Apply price filters
-      if (filters.priceRange.length > 0) {
-        result = result.filter(product => {
-          return filters.priceRange.some(range => {
-            if (range.max === null) return product.price >= range.min;
-            return product.price >= range.min && product.price <= range.max;
-          });
-        });
-      }
+    // Apply category filters (including descendant subcategories)
+    if (filters.categories && filters.categories.length > 0) {
+      const allowedIds = expandCategoryIds(filters.categories, allCategories);
+      result = result.filter((product) => allowedIds.has(Number(product.category_id)));
+    }
 
-      // Apply brand filters
-      if (filters.brands.length > 0) {
-        result = result.filter(product =>
-          filters.brands.includes(product.brand)
-        );
-      }
+    // Apply price filters
+    if (filters.priceRange && filters.priceRange.length > 0) {
+      result = result.filter((product) =>
+        filters.priceRange.some((range) => {
+          const price = Number(product.price);
+          if (range.max === null) return price >= range.min;
+          return price >= range.min && price <= range.max;
+        })
+      );
+    }
 
-      setFilteredProducts(result);
-      setCurrentPage(1); // Reset to first page when filters change
-    };
+    // Apply brand filters
+    if (filters.brands && filters.brands.length > 0) {
+      result = result.filter((product) => filters.brands.includes(product.brand));
+    }
 
-    applyFilters();
-  }, [filters, allProducts]);
+    setFilteredProducts(result);
+    setCurrentPage(1);
+  }, [filters, allProducts, allCategories]);
+
+  const headingTitle = useMemo(() => {
+    if (filters.categories && filters.categories.length === 1) {
+      const found = allCategories.find(
+        (c) => Number(c.category_id) === Number(filters.categories[0])
+      );
+      if (found) return `Category: ${found.name}`;
+      if (state?.name) return `Category: ${state.name}`;
+    }
+    if (filters.categories && filters.categories.length > 1) {
+      return `Selected Categories (${filters.categories.length})`;
+    }
+    return 'All Products';
+  }, [filters.categories, allCategories, state?.name]);
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const currentProducts = filteredProducts.slice(
@@ -87,7 +153,10 @@ const ProductPageN = () => {
     <>
       <Helmet>
         <title>Our Products | New Liyanage Hardware</title>
-        <meta name="description" content="Browse our wide range of hardware products and tools available at New Liyanage Hardware." />
+        <meta
+          name="description"
+          content="Browse our wide range of hardware products and tools available at New Liyanage Hardware."
+        />
         <link rel="canonical" href="https://newliyanagehardware.lk/products" />
         <meta property="og:title" content="Products" />
         <meta property="og:description" content="Find tools, building materials, and accessories." />
@@ -97,6 +166,7 @@ const ProductPageN = () => {
         <ProductFilter
           onFilterChange={setFilters}
           initialFilters={filters}
+          categoriesList={allCategories}
         />
 
         <main className={styles.productList}>
@@ -113,14 +183,11 @@ const ProductPageN = () => {
 
           {filteredProducts.length > 0 && (
             <>
-              <h1>{state ? `Category: ${state.name}` : 'All Products'}</h1>
+              <h1>{headingTitle}</h1>
 
               <div className={styles.products}>
                 {currentProducts.map((product, index) => (
-                  <ProductCard
-                    key={index}
-                    product={product}
-                  />
+                  <ProductCard key={product.product_id || index} product={product} />
                 ))}
               </div>
 

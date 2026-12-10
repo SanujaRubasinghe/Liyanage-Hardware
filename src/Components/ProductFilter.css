@@ -110,7 +110,16 @@
 
 .product-filters__group-content.open {
   padding: 8px 16px 16px;
-  max-height: 500px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.product-filters__option--sub {
+  padding-left: 16px;
+}
+
+.product-filters__option--sub2 {
+  padding-left: 30px;
 }
 
 /* Filter Options */

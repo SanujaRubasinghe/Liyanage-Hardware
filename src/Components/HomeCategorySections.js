@@ -195,7 +195,7 @@ const HomeCategorySections = () => {
     let cancelled = false;
     const fetchCategories = async () => {
       try {
-        const response = await API.get('/categories/primary');
+        const response = await API.get('/categories/home');
         const list = Array.isArray(response.data)
           ? response.data
           : (response.data?.categories || []);

@@ -413,3 +413,140 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Single-row category showcase + Right Arrow See-All button */
+.productsFirstRow {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.productsFirstRowFull {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+}
+
+.seeAllArrowWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  justify-self: start;
+  gap: 8px;
+  padding: 6px 4px;
+}
+
+.seeAllArrowBtn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid #CC0100;
+  background: #CC0100;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(204, 1, 0, 0.25);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.seeAllArrowBtn svg {
+  transition: transform 0.25s ease;
+}
+
+.seeAllArrowBtn:hover {
+  background: #ffffff;
+  color: #CC0100;
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px rgba(204, 1, 0, 0.32);
+}
+
+.seeAllArrowBtn:hover svg {
+  transform: translateX(3px);
+}
+
+.seeAllArrowLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #CC0100;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 1200px) {
+  .productsFirstRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .productsFirstRowFull {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .productsFirstRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .productsFirstRowFull {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .productsFirstRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .productsFirstRowFull {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  }
+
+  .seeAllArrowBtn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+
+  .seeAllArrowLabel {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .productsFirstRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .productsFirstRowFull {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  }
+
+  .seeAllArrowWrap {
+    padding: 2px;
+    gap: 5px;
+  }
+
+  .seeAllArrowBtn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .productsFirstRow,
+  .productsFirstRowFull {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

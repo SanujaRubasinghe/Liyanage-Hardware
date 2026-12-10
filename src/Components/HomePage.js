@@ -4,6 +4,7 @@ import Header from "./Header";
 import BannerSlider from "./BannerSlider";
 import Home from "./Home";
 import NewArrivals from "./NewArrivals"
+import CompleteYourToolkit from "./CompleteYourToolkit";
 import HomeCategorySections from "./HomeCategorySections";
 import BrandContainer from "./BrandContainer";
 import ConstructionSupplies from "./ConstructionSupplies";
@@ -55,6 +56,7 @@ const HomePage = () => {
       />
       <Home />
       <NewArrivals />
+      <CompleteYourToolkit />
       <HomeCategorySections />
       <BrandContainer />
       <ConstructionSupplies />

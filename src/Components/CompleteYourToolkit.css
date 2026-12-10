@@ -1,0 +1,168 @@
+.toolkit {
+  max-width: 1280px;
+  margin: 24px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.toolkit__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 20px 18px 28px;
+  border-radius: 18px;
+  border: 1px solid #f1dede;
+  background:
+    radial-gradient(circle at 0% 50%, rgba(204, 1, 0, 0.10), transparent 35%),
+    radial-gradient(circle at 100% 50%, rgba(204, 1, 0, 0.08), transparent 30%),
+    linear-gradient(90deg, #fff6f5 0%, #ffffff 50%, #fff6f5 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* subtle hazard-stripe accent on the left edge */
+.toolkit__inner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(
+    45deg,
+    #cc0100 0 8px,
+    #2b2b2b 8px 16px
+  );
+}
+
+.toolkit__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.toolkit__title {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1c1c1c;
+  text-align: left;
+}
+
+.toolkit__subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #5a5a5a;
+  line-height: 1.4;
+}
+
+.toolkit__divider {
+  width: 1px;
+  align-self: stretch;
+  background: #ead2d2;
+}
+
+.toolkit__items {
+  display: flex;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.toolkit__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 96px;
+  height: 92px;
+  padding: 10px 6px;
+  border: 1px solid #f0e4e4;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.toolkit__item:hover,
+.toolkit__item:focus-visible {
+  transform: translateY(-3px);
+  border-color: #cc0100;
+  box-shadow: 0 8px 18px rgba(204, 1, 0, 0.15);
+  outline: none;
+}
+
+.toolkit__icon {
+  font-size: 28px;
+  color: #4a4a4a;
+  transition: color 0.2s ease;
+}
+
+.toolkit__item:hover .toolkit__icon,
+.toolkit__item:focus-visible .toolkit__icon {
+  color: #cc0100;
+}
+
+.toolkit__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #222;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .toolkit__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 18px 18px 24px;
+  }
+
+  .toolkit__divider {
+    display: none;
+  }
+
+  .toolkit__items {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .toolkit__items::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toolkit__item {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .toolkit {
+    margin: 16px auto;
+    padding: 0 12px;
+  }
+
+  .toolkit__title {
+    font-size: 1.15rem;
+  }
+
+  .toolkit__subtitle {
+    font-size: 0.82rem;
+  }
+
+  .toolkit__item {
+    width: 84px;
+    height: 84px;
+  }
+
+  .toolkit__icon {
+    font-size: 24px;
+  }
+}

@@ -262,13 +262,15 @@ function Navbar() {
           {user ? (
             <li>
               <Link to="/profile" className="login-button" onClick={closeMobileMenu}>
-                Profile
+                <i className="fas fa-user" aria-hidden="true"></i>
+                <span>Profile</span>
               </Link>
             </li>
           ) : (
             <li>
               <Link to="/login" className="login-button" onClick={closeMobileMenu}>
-                Sign in
+                <i className="fas fa-user" aria-hidden="true"></i>
+                <span>Sign in</span>
               </Link>
             </li>
           )}
